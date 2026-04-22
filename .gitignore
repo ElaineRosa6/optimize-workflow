@@ -1,0 +1,14 @@
+# Local Claude settings (contains machine-specific paths)
+.claude/settings.local.json
+
+# Temporary Python scripts
+*.py
+
+# Work report documents (may contain sensitive info)
+*.docx
+*.xlsx
+*.pptx
+
+# OS files
+.DS_Store
+Thumbs.db
