@@ -3,6 +3,8 @@
 
 # Temporary Python scripts
 *.py
+__pycache__/
+*.pyc
 
 # Work report documents (may contain sensitive info)
 *.docx

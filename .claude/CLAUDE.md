@@ -2,7 +2,7 @@
 
 ## What This Project Is
 
-A Claude Code skill that transforms bland, one-line work reports into professional, value-demonstrating documents. It solves a real information asymmetry problem: the worker knows every detail, but the manager only sees what's written.
+A Claude Code skill that transforms fixed-template work reports into professional, value-demonstrating documents without breaking the original DOCX template. It solves two problems at once: work value is often under-described, and AI often damages fixed templates when asked to fill or polish them.
 
 ## Quick Start
 
@@ -28,10 +28,10 @@ Most work reports fail at their only job: **making the reader understand how muc
 
 ## The Solution
 
-A five-phase pipeline that reads the original report, evaluates it, and produces an optimized `.docx` that looks identical in format but reads completely different in substance.
+A template-preserving pipeline that reads the original report, maps the DOCX structure, confirms editable zones, evaluates workload, applies a structured change plan, and validates that the optimized `.docx` preserves the original template.
 
 ```
-原始报告采集 → 条目解析 → 工作量评估 → 优化润色 → 输出交付
+原始报告采集 → 模板地图 → 可编辑区域确认 → 工作量评估 → 变更计划 → 脚本写入 → 保真校验 → 输出交付
 ```
 
 ---
@@ -41,7 +41,8 @@ A five-phase pipeline that reads the original report, evaluates it, and produces
 ### Non-negotiable
 
 - **数据真实性**：所有数字只有两个来源——原始报告已有 或 用户明确提供。AI 不推断、不估算、不编造
-- **格式零变更**：仅替换文字内容，字体、排版、表格、图片完全不变
+- **模板保真**：AI 只生成结构化变更计划，脚本只修改计划内文本节点，校验不可变区域
+- **格式零变更**：仅替换批准区域文字内容，字体、排版、表格、图片完全不变
 - **润色不扩写**：不凭空增加原始报告中没有的工作项。有几件事就写几件事
 - **反AI味**：不用套话、不堆砌形容词、不强行分点。语气像下属写给直属领导的报告
 
@@ -72,6 +73,7 @@ After optimization, the user receives:
 1. **工作报告评价** — 精简版，挑 2-3 个最重要的问题说
 2. **优化版 Word 文档** — 文件名含 `_优化版` 标识，格式与原版完全一致
 3. **优化说明** — 简要说明做了哪些优化，为什么
+4. **保真校验摘要** — 说明图片、表格、页眉页脚和非计划区域是否保持不变
 
 The workload assessment details (6 dimensions) stay internal. They are used to judge how much work was involved, but not outputted as a separate report.
 
@@ -108,11 +110,19 @@ optimize_workflow/
 │   ├── CLAUDE.md                        # This file — operational guide
 │   └── skills/
 │       └── work-report-optimizer/
-│           └── skill.md                 # Full skill definition (the real brain)
+│           ├── skill.md                 # Workflow entry and core constraints
+│           ├── scripts/                 # DOCX inspect/apply/validate/audit scripts
+│           └── references/              # Change plan, preservation, scoring rules
 └── README.md                            # Public-facing documentation
 ```
 
 ## Version History
+
+### v3.0 (2026-04-30)
+- 通用固定模板保真工作流：不枚举模板类型，先解析模板地图再修改
+- 新增 JSON change plan，AI 不直接写 DOCX
+- 新增 DOCX 脚本：inspect、editable zone proposal、apply、validate、audit
+- 保留工作报告评分机制、行业基准、动态权重和文风约束
 
 ### v2.1 (2026-04-22)
 - 新增文风约束：反AI味、禁止过度分点、一句话价值体
